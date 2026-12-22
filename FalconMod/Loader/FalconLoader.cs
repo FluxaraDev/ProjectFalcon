@@ -521,16 +521,16 @@ public class FalconLoader : MonoBehaviour
             try { tmFont = gameFont != null ? gameFont : Resources.GetBuiltinResource<Font>("Arial.ttf"); } catch { }
             if (tmFont != null)
             {
-                tmTitle = MakeTm(holder.transform, new Vector3(0f, 0.72f, 0.01f), 0.19f, TextAnchor.MiddleCenter, TextAlignment.Center, new Color(1f, 0.85f, 1f), tmFont);
+                tmTitle = MakeTm(holder.transform, new Vector3(0f, 0.72f, 2.0f), 0.19f, TextAnchor.MiddleCenter, TextAlignment.Center, new Color(1f, 0.85f, 1f), tmFont);
                 tmTitle.text = "PROJECT FALCON";
-                tmSub = MakeTm(holder.transform, new Vector3(0f, 0.50f, 0.01f), 0.10f, TextAnchor.MiddleCenter, TextAlignment.Center, new Color(0.85f, 0.6f, 1f), tmFont);
+                tmSub = MakeTm(holder.transform, new Vector3(0f, 0.50f, 2.0f), 0.10f, TextAnchor.MiddleCenter, TextAlignment.Center, new Color(0.85f, 0.6f, 1f), tmFont);
                 tmSub.text = "ANTICHEAT STATION";
-                tmStatus = MakeTm(holder.transform, new Vector3(0f, 0.24f, 0.01f), 0.17f, TextAnchor.MiddleCenter, TextAlignment.Center, Color.white, tmFont);
+                tmStatus = MakeTm(holder.transform, new Vector3(0f, 0.24f, 2.0f), 0.17f, TextAnchor.MiddleCenter, TextAlignment.Center, Color.white, tmFont);
                 tmStatus.text = "0%";
-                tmStages = MakeTm(holder.transform, new Vector3(-1.30f, -0.02f, 0.01f), 0.075f, TextAnchor.UpperLeft, TextAlignment.Left, new Color(0.8f, 0.95f, 0.8f), tmFont);
-                tmTip = MakeTm(holder.transform, new Vector3(0f, -0.86f, 0.01f), 0.065f, TextAnchor.MiddleCenter, TextAlignment.Center, new Color(1f, 0.95f, 0.6f), tmFont);
+                tmStages = MakeTm(holder.transform, new Vector3(-1.30f, -0.02f, 2.0f), 0.075f, TextAnchor.UpperLeft, TextAlignment.Left, new Color(0.8f, 0.95f, 0.8f), tmFont);
+                tmTip = MakeTm(holder.transform, new Vector3(0f, -0.86f, 2.0f), 0.065f, TextAnchor.MiddleCenter, TextAlignment.Center, new Color(1f, 0.95f, 0.6f), tmFont);
                 tmTip.text = "LOBBY NOT WORKING? CHANGE YOUR NAME TO PLAY";
-                tmFlags = MakeTm(holder.transform, new Vector3(-1.30f, -0.02f, 0.01f), 0.085f, TextAnchor.UpperLeft, TextAlignment.Left, new Color(1f, 0.45f, 0.4f), tmFont);
+                tmFlags = MakeTm(holder.transform, new Vector3(-1.30f, -0.02f, 2.0f), 0.085f, TextAnchor.UpperLeft, TextAlignment.Left, new Color(1f, 0.45f, 0.4f), tmFont);
                 tmFlags.gameObject.SetActive(false);
                 if (titleText != null) titleText.gameObject.SetActive(false);
                 if (subText != null) subText.gameObject.SetActive(false);

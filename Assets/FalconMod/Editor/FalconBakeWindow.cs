@@ -13,7 +13,8 @@ using UnityEngine.UI;
 // spawned by scripts at runtime, so the project OPENED in the
 // editor looks stock - you only see Falcon after pressing Play.
 //
-// "Apply FalconMod" in the top menu bar opens this window.
+// "Apply FalconMod" > "Open" in the top menu bar opens this window
+// (bare top-level MenuItem is ignored by Unity: "in no submenu").
 // "Load Objects" bakes the furniture INTO the open scene:
 // the objects appear in the hierarchy, at their real positions,
 // with their real names, and the runtime scripts ADOPT them on
@@ -89,7 +90,7 @@ public class FalconBakeWindow : EditorWindow
     private static readonly Vector3 StaffTopCorner = new Vector3(-68.52f, 12.43f, -84.46f);
     private static readonly Vector3 StaffBottomCorner = new Vector3(-68.63f, 11.87f, -83.76f);
 
-    [MenuItem("Apply FalconMod")]
+    [MenuItem("Apply FalconMod/Open")]
     public static void Open()
     {
         GetWindow<FalconBakeWindow>("Apply FalconMod");
