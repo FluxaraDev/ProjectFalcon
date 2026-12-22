@@ -75,7 +75,20 @@ public class FalconMeshCutWindow : EditorWindow
         if (mf == null || mf.sharedMesh == null) { report = "Select the mesh object to cut first."; return; }
 
         Mesh src = mf.sharedMesh;
-        if (!src.isReadable) { report = "Mesh " + src.name + " is not readable - cannot cut it."; return; }
+        // Combined meshes ship with Read/Write off. Flip it on via
+        // the serialized asset for the cut, then flip it back so
+        // the original asset (and build memory) is unchanged.
+        bool flippedReadable = false;
+        if (!src.isReadable)
+        {
+            var so = new SerializedObject(src);
+            var prop = so.FindProperty("m_IsReadable");
+            if (prop == null) { report = "Mesh " + src.name + " is not readable and has no m_IsReadable to flip."; return; }
+            prop.boolValue = true;
+            so.ApplyModifiedProperties();
+            flippedReadable = true;
+            if (!src.isReadable) { report = "Mesh " + src.name + " still not readable after flip."; return; }
+        }
 
         var rend = cut.GetComponent<Renderer>();
         Bounds box = rend != null
@@ -101,6 +114,13 @@ public class FalconMeshCutWindow : EditorWindow
                 kept[s].Add(tris[i + 1]);
                 kept[s].Add(tris[i + 2]);
             }
+        }
+
+        if (flippedReadable)
+        {
+            var so = new SerializedObject(src);
+            so.FindProperty("m_IsReadable").boolValue = false;
+            so.ApplyModifiedProperties();
         }
 
         if (removed == 0)
